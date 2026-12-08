@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INVESTRA AI – Penasihat Investasi Bisnis AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: '#101B35',
+            deepblue: '#172747',
+            emerald: '#16A879',
+            electric: '#397BFA',
+            lightbg: '#F4F6FA',
+            muted: '#8994A8'
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .glass-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-2px);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+    }
+  </style>
+</head>
+<body class="bg-[#F4F6FA] text-[#101B35] dark:bg-[#101B35] dark:text-white transition-colors duration-200">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl shadow-xl border border-emerald-500/30 bg-[#172747] text-white text-sm font-medium">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-[#16A879]"></i>
+    <span id="toast-msg">Berhasil!</span>
+  </div>
+
+  <!-- WELCOME PAGE -->
+  <div id="welcome-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#101B35] via-[#172747] to-[#0c1428] text-white">
+    <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-2 gap-8 bg-[#172747]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-8 lg:p-12 shadow-2xl">
+      <div class="flex flex-col justify-between space-y-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#16A879] to-[#397BFA] flex items-center justify-center shadow-lg">
+            <i data-lucide="trending-up" class="w-6 h-6 text-white"></i>
+          </div>
+          <div>
+            <h1 class="text-xl font-extrabold tracking-tight">INVESTRA <span class="text-[#16A879]">AI</span></h1>
+            <p class="text-xs text-[#8994A8]">Penasihat Investasi Bisnis AI</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#397BFA]/20 text-[#397BFA] text-xs font-semibold border border-[#397BFA]/30">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Platform Kecerdasan Investasi SaaS
+          </span>
+          <h2 class="text-3xl lg:text-4xl font-extrabold leading-tight">
+            Selamat Datang di Investasi yang Lebih Cerdas.
+          </h2>
+          <p class="text-[#8994A8] text-sm leading-relaxed">
+            Temukan peluang bisnis potensial, hitung kelayakan finansial (ROI, NPV, IRR, BEP), prediksi pertumbuhan laba, identifikasi risiko, dan hasilkan laporan investasi otomatis berbasis AI.
+          </p>
+        </div>
+
+        <form id="welcome-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-[#8994A8] mb-1.5">Nama Pengguna <span class="text-rose-400">*</span></label>
+            <input id="input-username" type="text" required placeholder="Masukkan nama Anda (contoh: Ayu)"
+              class="w-full px-4 py-3 rounded-xl bg-[#101B35] border border-white/15 text-white placeholder-[#8994A8] focus:outline-none focus:border-[#397BFA]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-[#8994A8] mb-1.5">Nama Perusahaan atau Bisnis <span class="text-[#8994A8] font-normal">(Opsional)</span></label>
+            <input id="input-company" type="text" placeholder="Masukkan nama perusahaan atau bisnis Anda"
+              class="w-full px-4 py-3 rounded-xl bg-[#101B35] border border-white/15 text-white placeholder-[#8994A8] focus:outline-none focus:border-[#397BFA]" />
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button type="submit" class="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#16A879] to-[#397BFA] hover:opacity-95 font-bold text-white shadow-lg flex items-center justify-center gap-2 transition">
+              <span>Mulai Sekarang</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button type="button" onclick="loadDemoAndStart()" class="py-3.5 px-5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 font-semibold text-sm text-white transition">
+              Coba Data Demo
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Visual Fintech Preview -->
+      <div class="hidden lg:flex flex-col justify-between bg-[#101B35] rounded-2xl p-6 border border-white/10">
+        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+          <div>
+            <p class="text-xs text-[#8994A8]">Simulasi Portofolio AI</p>
+            <p class="text-lg font-bold text-white">Proyeksi Pertumbuhan Modal</p>
+          </div>
+          <span class="px-3 py-1 rounded-lg bg-[#16A879]/20 text-[#16A879] text-xs font-bold">+38.4% Est. ROI</span>
+        </div>
+        <div class="my-4 space-y-3">
+          <div class="p-4 rounded-xl bg-[#172747]/70 border border-white/5 flex items-center justify-between">
+            <div>
+              <p class="text-xs text-[#8994A8]">Evaluasi Kelayakan</p>
+              <p class="font-bold text-sm">Kopi Nusantara Modern</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-[#16A879]/20 text-[#16A879] text-xs font-bold">Sangat Layak</span>
+          </div>
+          <div class="p-4 rounded-xl bg-[#172747]/70 border border-white/5 flex items-center justify-between">
+            <div>
+              <p class="text-xs text-[#8994A8]">Payback Period</p>
+              <p class="font-bold text-sm">11.4 Bulan</p>
+            </div>
+            <span class="text-xs text-[#397BFA] font-semibold">IRR 29.5%</span>
+          </div>
+          <div class="p-4 rounded-xl bg-[#172747]/70 border border-white/5 flex items-center justify-between">
+            <div>
+              <p class="text-xs text-[#8994A8]">Skor Risiko Keseluruhan</p>
+              <p class="font-bold text-sm">32 / 100 (Risiko Rendah)</p>
+            </div>
+            <i data-lucide="shield-check" class="w-5 h-5 text-[#16A879]"></i>
+          </div>
+        </div>
+        <p class="text-xs text-[#8994A8] italic">"Invest Smarter. Analyze Deeper. Grow Further."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP LAYOUT -->
+  <div id="app-shell" class="hidden min-h-screen flex">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="no-print fixed lg:static inset-y-0 left-0 z-40 w-68 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 bg-white dark:bg-[#172747] border-r border-slate-200 dark:border-white/10 flex flex-col justify-between">
+      <div>
+        <div class="p-5 flex items-center justify-between border-b border-slate-200 dark:border-white/10">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#16A879] to-[#397BFA] flex items-center justify-center text-white">
+              <i data-lucide="trending-up" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="font-extrabold text-base tracking-tight block">INVESTRA <span class="text-[#16A879]">AI</span></span>
+              <span class="text-[11px] text-[#8994A8] block">Business Advisor</span>
+            </div>
+          </div>
+          <button onclick="toggleSidebar()" class="lg:hidden text-[#8994A8] hover:text-white">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <nav class="p-3 space-y-1 overflow-y-auto max-h-[calc(100vh-150px)]" id="sidebar-nav">
+          <!-- Nav items injected by JS -->
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-slate-200 dark:border-white/10">
+        <div class="p-3 rounded-xl bg-slate-100 dark:bg-[#101B35] flex items-center justify-between">
+          <div class="truncate pr-2">
+            <p id="sidebar-user" class="text-xs font-bold truncate">Pengguna</p>
+            <p id="sidebar-company" class="text-[11px] text-[#8994A8] truncate">Investor Mandiri</p>
+          </div>
+          <button onclick="logoutUser()" title="Ganti Pengguna" class="p-2 rounded-lg hover:bg-rose-500/20 text-rose-400 transition">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- HEADER -->
+      <header class="no-print sticky top-0 z-30 bg-white/85 dark:bg-[#101B35]/85 backdrop-blur-md border-b border-slate-200 dark:border-white/10 px-4 lg:px-8 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg bg-slate-100 dark:bg-[#172747]">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <h2 id="header-greeting" class="text-lg font-bold">Selamat datang!</h2>
+            <p id="header-sub" class="text-xs text-[#8994A8]">Mari eksplorasi peluang investasi bisnis Anda.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span id="header-date" class="hidden md:inline-block text-xs text-[#8994A8] bg-slate-100 dark:bg-[#172747] px-3 py-1.5 rounded-lg"></span>
+          <button onclick="toggleCurrency()" id="currency-badge" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#397BFA]/15 text-[#397BFA] border border-[#397BFA]/30 hover:bg-[#397BFA]/25 transition">
+            IDR
+          </button>
+          <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-100 dark:bg-[#172747] hover:opacity-80 transition" title="Ganti Tema">
+            <i data-lucide="sun-moon" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN DYNAMIC VIEWPORT -->
+      <main id="main-view" class="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+        <!-- Rendered dynamically -->
+      </main>
+    </div>
+  </div>
+
+<script>
+// ==========================================
+// STATE & STORAGE MANAGEMENT
+// ==========================================
+const STORAGE_KEY = 'investra_ai_id_v1';
+
+const defaultState = {
+  user: null, // { name, company }
+  theme: 'dark',
+  currency: 'IDR',
+  activeTab: 'dashboard',
+  analyses: [], // unified history & portfolio records
+  chatHistory: [
+    {
+      role: 'ai',
+      text: 'Halo! Saya **INVI AI**, asisten penasihat investasi bisnis Anda. Tanyakan apa saja tentang kelayakan usaha, perhitungan ROI/NPV/IRR, ide bisnis sesuai modal, atau mitigasi risiko.'
+    }
+  ]
+};
+
+let state = loadState();
+let activeCharts = [];
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(defaultState);
+    return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+  } catch (e) {
+    return structuredClone(defaultState);
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.remove('hidden');
+  t.classList.add('flex');
+  setTimeout(() => {
+    t.classList.add('hidden');
+    t.classList.remove('flex');
+  }, 3000);
+}
+
+// ==========================================
+// FINANCIAL FORMULAS ENGINE (PURE & ACCURATE)
+// ==========================================
+function formatMoney(amountIDR) {
+  const num = Number(amountIDR) || 0;
+  if (state.currency === 'USD') {
+    const usd = num / 15800;
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(usd);
+  }
+  return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(num);
+}
+
+function computeFeasibility(params) {
+  const {
+    initialInvestment,
+    monthlyRevenue,
+    monthlyOpex,
+    monthlyProduction,
+    taxRate,
+    discountRate,
+    periodMonths
+  } = params;
+
+  const grossMonthlyProfit = monthlyRevenue - monthlyOpex - monthlyProduction;
+  const monthlyTax = grossMonthlyProfit > 0 ? grossMonthlyProfit * (taxRate / 100) : 0;
+  const netMonthlyCashFlow = grossMonthlyProfit - monthlyTax;
+  const totalNetProfit = netMonthlyCashFlow * periodMonths;
+  const totalRevenue = monthlyRevenue * periodMonths;
+
+  // ROI = (Net Profit / Initial Investment) * 100%
+  const roi = initialInvestment > 0 ? (totalNetProfit / initialInvestment) * 100 : 0;
+
+  // Profit Margin = (Net Profit / Total Revenue) * 100%
+  const profitMargin = totalRevenue > 0 ? (totalNetProfit / totalRevenue) * 100 : 0;
+
+  // Monthly discount rate from annual discount rate
+  const rMonthly = Math.pow(1 + discountRate / 100, 1 / 12) - 1;
+
+  // NPV = sum(CF_t / (1 + r)^t) - Initial Investment
+  let npv = -initialInvestment;
+  for (let t = 1; t <= periodMonths; t++) {
+    npv += netMonthlyCashFlow / Math.pow(1 + rMonthly, t);
+  }
+
+  // Numerical IRR (Annualized) via Bisection
+  let irrAnnual = 0;
+  if (netMonthlyCashFlow > 0 && netMonthlyCashFlow * periodMonths > initialInvestment) {
+    let low = -0.5;
+    let high = 5.0;
+    for (let i = 0; i < 60; i++) {
+      const mid = (low + high) / 2;
+      const rM = Math.pow(1 + mid, 1 / 12) - 1;
+      let testNpv = -initialInvestment;
+      for (let t = 1; t <= periodMonths; t++) {
+        testNpv += netMonthlyCashFlow / Math.pow(1 + rM, t);
+      }
+      if (testNpv > 0) low = mid;
+      else high = mid;
+    }
+    irrAnnual = ((low + high) / 2) * 100;
+  } else {
+    irrAnnual = -100;
+  }
+
+  // Payback Period (Months)
+  const paybackMonths = netMonthlyCashFlow > 0 ? initialInvestment / netMonthlyCashFlow : Infinity;
+
+  // BEP (Monthly Revenue required to cover fixed opex + variable ratio)
+  const variableRatio = monthlyRevenue > 0 ? monthlyProduction / monthlyRevenue : 0;
+  const contributionMarginRatio = 1 - variableRatio;
+  const bepMonthlyRevenue = contributionMarginRatio > 0 ? monthlyOpex / contributionMarginRatio : monthlyOpex;
+
+  // Transparent Classification
+  let verdict = 'Tidak Layak';
+  let verdictColor = 'rose';
+  if (npv > 0 && irrAnnual > discountRate && paybackMonths <= periodMonths * 0.6 && roi >= 25) {
+    verdict = 'Sangat Layak';
+    verdictColor = 'emerald';
+  } else if (npv > 0 && irrAnnual >= discountRate && paybackMonths <= periodMonths) {
+    verdict = 'Layak';
+    verdictColor = 'blue';
+  } else if (netMonthlyCashFlow > 0) {
+    verdict = 'Perlu Perbaikan';
+    verdictColor = 'amber';
+  }
+
+  return {
+    netMonthlyCashFlow,
+    totalNetProfit,
+    totalRevenue,
+    roi,
+    npv,
+    irrAnnual,
+    paybackMonths,
+    bepMonthlyRevenue,
+    profitMargin,
+    verdict,
+    verdictColor
+  };
+}
+
+// ==========================================
+// NAVIGATION & THEME
+// ==========================================
+const NAV_ITEMS = [
+  { id: 'dashboard', label: 'Dasbor Utama', icon: 'layout-dashboard' },
+  { id: 'opportunity', label: 'Peluang Bisnis AI', icon: 'compass' },
+  { id: 'feasibility', label: 'Analisis Kelayakan', icon: 'calculator' },
+  { id: 'prediction', label: 'Prediksi Laba AI', icon: 'line-chart' },
+  { id: 'risk', label: 'Analisis Risiko', icon: 'shield-alert' },
+  { id: 'comparison', label: 'Perbandingan Bisnis', icon: 'scale' },
+  { id: 'chatbot', label: 'Asisten INVI AI', icon: 'bot' },
+  { id: 'report', label: 'Laporan Investasi', icon: 'file-text' },
+  { id: 'history', label: 'Riwayat Analisis', icon: 'history' },
+  { id: 'settings', label: 'Pengaturan', icon: 'settings' }
+];
+
+function applyTheme() {
+  const html = document.documentElement;
+  if (state.theme === 'dark') html.classList.add('dark');
+  else html.classList.remove('dark');
+  document.getElementById('currency-badge').textContent = state.currency;
+}
+
+function toggleTheme() {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  saveState();
+  applyTheme();
+  renderCurrentView();
+}
+
+function toggleCurrency() {
+  state.currency = state.currency === 'IDR' ? 'USD' : 'IDR';
+  saveState();
+  applyTheme();
+  renderCurrentView();
+  showToast(`Mata uang diubah ke ${state.currency}`);
+}
+
+function toggleSidebar() {
+  const sb = document.getElementById('sidebar');
+  sb.classList.toggle('-translate-x-full');
+}
+
+function navigate(tabId) {
+  state.activeTab = tabId;
+  saveState();
+  const sb = document.getElementById('sidebar');
+  if (!sb.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+    sb.classList.add('-translate-x-full');
+  }
+  renderNav();
+  renderCurrentView();
+}
+
+function renderNav() {
+  const nav = document.getElementById('sidebar-nav');
+  nav.innerHTML = NAV_ITEMS.map(item => {
+    const active = state.activeTab === item.id;
+    return `
+      <button onclick="navigate('${item.id}')"
+        class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+          active
+            ? 'bg-gradient-to-r from-[#16A879] to-[#397BFA] text-white shadow-md'
+            : 'text-slate-600 dark:text-[#8994A8] hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white'
+        }">
+        <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+        <span>${item.label}</span>
+      </button>
+    `;
+  }).join('');
+  lucide.createIcons();
+}
+
+// ==========================================
+// WELCOME & SESSION
+// ==========================================
+document.getElementById('welcome-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('input-username').value.trim();
+  const company = document.getElementById('input-company').value.trim();
+  if (!name) return;
+  state.user = { name, company };
+  saveState();
+  bootApp();
+});
+
+function loadDemoAndStart() {
+  const nameInput = document.getElementById('input-username').value.trim() || 'Ayu Pratama';
+  const companyInput = document.getElementById('input-company').value.trim() || 'Nusantara Ventures';
+  state.user = { name: nameInput, company: companyInput };
+  seedDemoPortfolio();
+  saveState();
+  bootApp();
+  showToast('Portofolio demo berhasil dimuat!');
+}
+
+function seedDemoPortfolio() {
+  const f1 = computeFeasibility({
+    initialInvestment: 150000000,
+    monthlyRevenue: 55000000,
+    monthlyOpex: 22000000,
+    monthlyProduction: 16500000,
+    taxRate: 10,
+    discountRate: 12,
+    periodMonths: 24
+  });
+  const f2 = computeFeasibility({
+    initialInvestment: 250000000,
+    monthlyRevenue: 82000000,
+    monthlyOpex: 31000000,
+    monthlyProduction: 28000000,
+    taxRate: 11,
+    discountRate: 12,
+    periodMonths: 36
+  });
+  state.analyses = [
+    {
+      id: 'ANL-101',
+      businessName: 'Kopi Kenangan Senja (F&B)',
+      category: 'Makanan & Minuman (F&B)',
+      type: 'Kelayakan Investasi',
+      date: '2026-12-07',
+      capital: 150000000,
+      revenue: 55000000 * 24,
+      netProfit: f1.totalNetProfit,
+      roi: f1.roi,
+      npv: f1.npv,
+      irr: f1.irrAnnual,
+      payback: f1.paybackMonths,
+      riskScore: 34,
+      status: f1.verdict,
+      details: f1
+    },
+    {
+      id: 'ANL-102',
+      businessName: 'CloudKitchen Sehat Nusantara',
+      category: 'Teknologi & Kuliner',
+      type: 'Kelayakan Investasi',
+      date: '2026-12-08',
+      capital: 250000000,
+      revenue: 82000000 * 36,
+      netProfit: f2.totalNetProfit,
+      roi: f2.roi,
+      npv: f2.npv,
+      irr: f2.irrAnnual,
+      payback: f2.paybackMonths,
+      riskScore: 42,
+      status: f2.verdict,
+      details: f2
+    }
+  ];
+}
+
+function logoutUser() {
+  state.user = null;
+  saveState();
+  document.getElementById('app-shell').classList.add('hidden');
+  document.getElementById('welcome-screen').classList.remove('hidden');
+}
+
+function bootApp() {
+  if (!state.user) return;
+  document.getElementById('welcome-screen').classList.add('hidden');
+  document.getElementById('app-shell').classList.remove('hidden');
+
+  document.getElementById('header-greeting').textContent = `Selamat datang, ${state.user.name}!`;
+  document.getElementById('header-sub').textContent = state.user.company
+    ? `${state.user.company} • Mari eksplorasi peluang investasi bisnis Anda.`
+    : 'Mari eksplorasi peluang investasi bisnis Anda.';
+  document.getElementById('sidebar-user').textContent = state.user.name;
+  document.getElementById('sidebar-company').textContent = state.user.company || 'Investor Mandiri';
+
+  const now = new Date();
+  document.getElementById('header-date').textContent = now.toLocaleDateString('id-ID', {
+    weekday: 'long', year: 'numeric', month: 'short', day: 'numeric'
+  });
+
+  renderNav();
+  renderCurrentView();
+}
+
+function destroyCharts() {
+  activeCharts.forEach(c => c.destroy());
+  activeCharts = [];
+}
+
+// ==========================================
+// VIEW RENDERERS
+// ==========================================
+function renderCurrentView() {
+  destroyCharts();
+  const main = document.getElementById('main-view');
+  switch (state.activeTab) {
+    case 'dashboard': renderDashboard(main); break;
+    case 'opportunity': renderOpportunity(main); break;
+    case 'feasibility': renderFeasibility(main); break;
+    case 'prediction': renderPrediction(main); break;
+    case 'risk': renderRisk(main); break;
+    case 'comparison': renderComparison(main); break;
+    case 'chatbot': renderChatbot(main); break;
+    case 'report': renderReport(main); break;
+    case 'history': renderHistory(main); break;
+    case 'settings': renderSettings(main); break;
+  }
+  lucide.createIcons();
+}
+
+// 1. DASHBOARD
+function renderDashboard(el) {
+  const list = state.analyses;
+  const totalCapital = list.reduce((s, a) => s + (a.capital || 0), 0);
+  const totalRevenue = list.reduce((s, a) => s + (a.revenue || 0), 0);
+  const totalProfit = list.reduce((s, a) => s + (a.netProfit || 0), 0);
+  const avgRoi = list.length ? list.reduce((s, a) => s + (a.roi || 0), 0) / list.length : 0;
+
+  if (list.length === 0) {
+    el.innerHTML = `
+      <div class="bg-white dark:bg-[#172747] rounded-3xl p-10 text-center border border-slate-200 dark:border-white/10 space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-[#397BFA]/15 text-[#397BFA] flex items-center justify-center">
+          <i data-lucide="bar-chart-3" class="w-8 h-8"></i>
+        </div>
+        <h3 class="text-2xl font-bold">Belum Ada Analisis Investasi</h3>
+        <p class="text-sm text-[#8994A8] max-w-md mx-auto">
+          Dasbor Anda menampilkan metrik langsung dari hasil analisis bisnis Anda. Mulai analisis kelayakan pertama Anda atau muat data simulasi untuk melihat performa.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="navigate('feasibility')" class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#16A879] to-[#397BFA] text-white font-bold text-sm">
+            Mulai Analisis Kelayakan
+          </button>
+          <button onclick="seedDemoPortfolio(); saveState(); renderCurrentView(); showToast('Portofolio simulasi dimuat!');"
+            class="px-5 py-3 rounded-xl bg-slate-100 dark:bg-[#101B35] font-semibold text-sm">
+            Muat Simulasi Portofolio
+          </button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  el.innerHTML = `
+    <!-- KPI CARDS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="glass-card bg-white dark:bg-[#172747] p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+        <p class="text-xs text-[#8994A8] font-medium">Total Modal Investasi</p>
+        <p class="text-lg font-extrabold mt-1">${formatMoney(totalCapital)}</p>
+        <span class="text-[11px] text-[#397BFA] font-semibold">Modal Terdata</span>
+      </div>
+      <div class="glass-card bg-white dark:bg-[#172747] p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+        <p class="text-xs text-[#8994A8] font-medium">Estimasi Pendapatan</p>
+        <p class="text-lg font-extrabold mt-1">${formatMoney(totalRevenue)}</p>
+        <span class="text-[11px] text-[#16A879] font-semibold">Akumulasi Periode</span>
+      </div>
+      <div class="glass-card bg-white dark:bg-[#172747] p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+        <p class="text-xs text-[#8994A8] font-medium">Estimasi Laba Bersih</p>
+        <p class="text-lg font-extrabold mt-1 text-[#16A879]">${formatMoney(totalProfit)}</p>
+        <span class="text-[11px] text-[#16A879] font-semibold">Setelah Pajak</span>
+      </div>
+      <div class="glass-card bg-white dark:bg-[#172747] p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+        <p class="text-xs text-[#8994A8] font-medium">Rata-rata ROI</p>
+        <p class="text-lg font-extrabold mt-1">${avgRoi.toFixed(1)}%</p>
+        <span class="text-[11px] text-[#16A879] font-semibold">Imbal Hasil Modal</span>
+      </div>
+      <div class="glass-card bg-white dark:bg-[#172747] p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+        <p class="text-xs text-[#8994A8] font-medium">Bisnis Dianalisis</p>
+        <p class="text-lg font-extrabold mt-1">${list.length} Unit</p>
+        <span class="text-[11px] text-[#8994A8]">Tersimpan Lokal</span>
+      </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      ${[
+        { tab: 'opportunity', label: 'Analisis Peluang', icon: 'compass' },
+        { tab: 'feasibility', label: 'Hitung Kelayakan', icon: 'calculator' },
+        { tab: 'prediction', label: 'Prediksi Laba', icon: 'line-chart' },
+        { tab: 'risk', label: 'Analisis Risiko', icon: 'shield-alert' },
+        { tab: 'comparison', label: 'Bandingkan Bisnis', icon: 'scale' },
+        { tab: 'report', label: 'Buat Laporan', icon: 'file-text' }
+      ].map(q => `
+        <button onclick="navigate('${q.tab}')" class="p-3.5 rounded-xl bg-white dark:bg-[#172747] hover:border-[#397BFA] border border-slate-200 dark:border-white/10 flex items-center gap-2.5 text-xs font-bold transition">
+          <i data-lucide="${q.icon}" class="w-4 h-4 text-[#16A879]"></i>
+          <span>${q.label}</span>
+        </button>
+      `).join('')}
+    </div>
+
+    <!-- CHARTS -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white dark:bg-[#172747] p-6 rounded-2xl border border-slate-200 dark:border-white/10">
+        <h3 class="font-bold text-sm mb-4">Perbandingan Modal vs Laba Bersih per Bisnis</h3>
+        <canvas id="chart-dash-bar" height="180"></canvas>
+      </div>
+      <div class="bg-white dark:bg-[#172747] p-6 rounded-2xl border border-slate-200 dark:border-white/10">
+        <h3 class="font-bold text-sm mb-4">Performa ROI (%) Antar Peluang Investasi</h3>
+        <canvas id="chart-dash-roi" height="180"></canvas>
+      </div>
+    </div>
+
+    <!-- AI INSIGHTS & RECENT ACTIVITY -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-1 bg-gradient-to-br from-[#172747] to-[#101B35] text-white p-6 rounded-2xl border border-[#397BFA]/30 space-y-3">
+        <div class="flex items-center gap-2 text-[#16A879] font-bold text-sm">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Ringkasan Wawasan AI</span>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Berdasarkan <strong>${list.length} analisis</strong> Anda, portofolio memiliki rata-rata ROI sebesar <strong>${avgRoi.toFixed(1)}%</strong>.
+          Bisnis terbaik saat ini adalah <strong>${[...list].sort((a,b) => b.roi - a.roi)[0].businessName}</strong> dengan estimasi laba bersih <strong>${formatMoney([...list].sort((a,b) => b.roi - a.roi)[0].netProfit)}</strong>.
+        </p>
+        <p class="text-[11px] text-[#8994A8]">*Catatan: Seluruh angka merupakan hasil simulasi berdasarkan input parameter finansial Anda.</p>
+      </div>
+
+      <div class="lg:col-span-2 bg-white dark:bg-[#172747] p-6 rounded-2xl border border-slate-200 dark:border-white/10">
+        <h3 class="font-bold text-sm mb-4">Aktivitas Analisis Terakhir</h3>
+        <div class="space-y-3">
+          ${list.slice().reverse().slice(0, 4).map(item => `
+            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-[#101B35]">
+              <div>
+                <p class="font-bold text-sm">${item.businessName}</p>
+                <p class="text-xs text-[#8994A8]">${item.type} • ${item.date}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-xs font-bold text-[#16A879]">ROI ${item.roi.toFixed(1)}%</p>
+                <span class="text-[11px] px-2 py-0.5 rounded bg-[#397BFA]/15 text-[#397BFA] font-semibold">${item.status}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+
+  const textColor = state.theme === 'dark' ? '#cbd5e1' : '#334155';
+  const c1 = new Chart(document.getElementById('chart-dash-bar'), {
+    type: 'bar',
+    data: {
+      labels: list.map(i => i.businessName),
+      datasets: [
+        { label: 'Modal Awal', data: list.map(i => i.capital), backgroundColor: '#397BFA', borderRadius: 6 },
+        { label: 'Estimasi Laba Bersih', data: list.map(i => i.netProfit), backgroundColor: '#16A879', borderRadius: 6 }
+      ]
+    },
+    options: { plugins: { legend: { labels: { color: textColor } } }, scales: { x: { ticks: { color: textColor } }, y: { ticks: { color: textColor } } } }
+  });
+  const c2 = new Chart(document.getElementById('chart-dash-roi'), {
+    type: 'line',
+    data: {
+      labels: list.map(i => i.businessName),
+      datasets: [
+        { label: 'ROI (%)', data: list.map(i => Number(i.roi.toFixed(1))), borderColor: '#16A879', backgroundColor: 'rgba(22,168,121,0.2)', fill: true, tension: 0.35 }
+      ]
+    },
+    options: { plugins: { legend: { labels: { color: textColor } } }, scales: { x: { ticks: { color: textColor } }, y: { ticks: { color: textColor } } } }
+  });
+  activeCharts.push(c1, c2);
+}
+
+// 2. BUSINESS OPPORTUNITY ANALYZER
+function renderOpportunity(el) {
+  const categories = [
+    'Makanan & Minuman (F&B)', 'Fashion & Apparel', 'Teknologi & SaaS', 'Pertanian & Agribisnis',
+    'Properti & Kos', 'Pendidikan & Kursus', 'Kecantikan & Kesehatan', 'Ritel & Perdagangan',
+    'Jasa Profesional', 'Industri Kreatif'
+  ];
+  el.innerHTML = `
+    <div class="bg-white dark:bg-[#172747] p-6 rounded-2xl border border-slate-200 dark:border-white/10">
+      <h2 class="text-xl font-extrabold mb-1">Analisis Peluang Bisnis AI</h2>
+      <p class="text-xs text-[#8994A8] mb-6">Simulasi kelayakan pasar dan potensi pertumbuhan berdasarkan modal dan lokasi Anda.</p>
+
+      <form id="opp-form" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Kategori Bisnis</label>
+          <select id="opp-cat" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm">
+            ${categories.map(c => `<option value="${c}">${c}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Lokasi Bisnis</label>
+          <input id="opp-loc" type="text" required value="Jakarta Selatan / Kota Besar" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Modal Tersedia (IDR)</label>
+          <input id="opp-cap" type="number" required value="100000000" min="1000000" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Target Pasar</label>
+          <input id="opp-market" type="text" required value="Profesional Muda & Mahasiswa (18-35 thn)" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Skala Bisnis</label>
+          <select id="opp-scale" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm">
+            <option value="Mikro / UMKM">Mikro / UMKM</option>
+            <option value="Menengah" selected>Menengah</option>
+            <option value="Skala Besar">Skala Besar</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Periode Investasi (Bulan)</label>
+          <input id="opp-period" type="number" required value="24" min="6" max="120" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div class="md:col-span-3">
+          <label class="block text-xs font-semibold mb-1">Deskripsi Konsep Bisnis (Opsional)</label>
+          <input id="opp-desc" type="text" placeholder="Contoh: Kedai kopi grab-and-go dengan aplikasi pemesanan cepat" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div class="md:col-span-3 flex justify-end">
+          <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#16A879] to-[#397BFA] text-white font-bold text-sm">
+            Analisis Peluang Sekarang
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div id="opp-result" class="hidden space-y-6"></div>
+  `;
+
+  document.getElementById('opp-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const cat = document.getElementById('opp-cat').value;
+    const loc = document.getElementById('opp-loc').value;
+    const cap = Number(document.getElementById('opp-cap').value);
+    const market = document.getElementById('opp-market').value;
+    const scale = document.getElementById('opp-scale').value;
+    const period = Number(document.getElementById('opp-period').value);
+
+    const oppScore = Math.min(94, Math.max(62, Math.round(70 + (cap / 50000000) * 3)));
+    const marketPot = Math.min(95, oppScore + 4);
+    const compLevel = cat.includes('F&B') || cat.includes('Fashion') ? 'Tinggi (76/100)' : 'Menengah (54/100)';
+    const growthPot = Math.min(92, oppScore + 2);
+    const estMonthlyRev = cap * 0.32;
+
+    const resEl = document.getElementById('opp-result');
+    resEl.classList.remove('hidden');
+    resEl.innerHTML = `
+      <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs">
+        <strong>Catatan Simulasi:</strong> Hasil di bawah ini merupakan pemodelan simulasi AI berdasarkan asumsi rasio industri dan modal input Anda, bukan data survei pasar aktual lapangan.
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-[#172747] p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+          <p class="text-xs text-[#8994A8]">Skor Peluang</p>
+          <p class="text-2xl font-extrabold text-[#16A879] mt-1">${oppScore}/100</p>
+        </div>
+        <div class="bg-white dark:bg-[#172747] p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+          <p class="text-xs text-[#8994A8]">Potensi Pasar</p>
+          <p class="text-2xl font-extrabold text-[#397BFA] mt-1">${marketPot}/100</p>
+        </div>
+        <div class="bg-white dark:bg-[#172747] p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+          <p class="text-xs text-[#8994A8]">Tingkat Kompetisi</p>
+          <p class="text-lg font-extrabold text-amber-400 mt-1">${compLevel}</p>
+        </div>
+        <div class="bg-white dark:bg-[#172747] p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+          <p class="text-xs text-[#8994A8]">Potensi Pertumbuhan</p>
+          <p class="text-2xl font-extrabold text-[#16A879] mt-1">${growthPot}%</p>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-[#172747] p-6 rounded-2xl border border-slate-200 dark:border-white/10 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+        <div class="space-y-2">
+          <h4 class="font-bold text-[#397BFA]">Ringkasan & Peluang Pasar</h4>
+          <p class="text-xs text-[#8994A8] leading-relaxed">Sektor <strong>${cat}</strong> berskala <strong>${scale}</strong> di wilayah <strong>${loc}</strong> dengan target <strong>${market}</strong> memiliki potensi pendapatan simulasi sekitar <strong>${formatMoney(estMonthlyRev)}/bulan</strong> pada modal awal <strong>${formatMoney(cap)}</strong>.</p>
+          <h4 class="font-bold text-[#16A879] pt-2">Keunggulan Kompetitif</h4>
+          <ul class="list-disc pl-4 text-xs text-[#8994A8] space-y-1">
+            <li>Perputaran kas harian cepat pada segmen ${market}.</li>
+            <li>Skalabilitas model operasi selama horizon ${period} bulan.</li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-bold text-amber-400">Tantangan & Strategi Rekomendasi</h4>
+          <ul class="list-disc pl-4 text-xs text-[#8994A8] space-y-1">
+            <li>Alokasikan 15–20% modal awal untuk pemasaran digital lokal & retensi pelanggan.</li>
+            <li>Jaga rasio HPP (COGS) maksimal 35–40% dari harga jual agar margin bersih tetap sehat.</li>
+            <li>Lanjutkan ke modul <strong>Analisis Kelayakan</strong> untuk validasi arus kas terdiskonto (NPV & IRR).</li>
+          </ul>
+        </div>
+      </div>
+    `;
+    showToast('Analisis peluang bisnis selesai!');
+  });
+}
+
+// 3. FEASIBILITY ANALYZER
+function renderFeasibility(el) {
+  el.innerHTML = `
+    <div class="bg-white dark:bg-[#172747] p-6 rounded-2xl border border-slate-200 dark:border-white/10">
+      <h2 class="text-xl font-extrabold mb-1">Kalkulator Kelayakan Investasi</h2>
+      <p class="text-xs text-[#8994A8] mb-6">Menghitung ROI, NPV, IRR, Payback Period, dan Break-Even Point (BEP) secara presisi.</p>
+
+      <form id="feas-form" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="md:col-span-2">
+          <label class="block text-xs font-semibold mb-1">Nama Bisnis / Proyek</label>
+          <input id="f-name" type="text" required value="Outlet Kuliner Modern" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Investasi Awal (IDR)</label>
+          <input id="f-init" type="number" required value="120000000" min="100000" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Pendapatan Bulanan (IDR)</label>
+          <input id="f-rev" type="number" required value="45000000" min="0" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Biaya Operasional / Bln</label>
+          <input id="f-opex" type="number" required value="18000000" min="0" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Biaya Produksi / HPP / Bln</label>
+          <input id="f-prod" type="number" required value="14000000" min="0" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Tarif Pajak (%)</label>
+          <input id="f-tax" type="number" required value="10" min="0" max="60" step="0.5" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Discount Rate / Tahun (%)</label>
+          <input id="f-disc" type="number" required value="12" min="1" max="50" step="0.5" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Periode Investasi (Bulan)</label>
+          <input id="f-period" type="number" required value="24" min="3" max="120" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div class="md:col-span-3 flex items-end justify-end">
+          <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#16A879] to-[#397BFA] text-white font-bold text-sm">
+            Hitung & Simpan ke Portofolio
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div id="feas-result" class="hidden space-y-6"></div>
+  `;
+
+  document.getElementById('feas-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const businessName = document.getElementById('f-name').value.trim();
+    const initialInvestment = Number(document.getElementById('f-init').value);
+    const monthlyRevenue = Number(document.getElementById('f-rev').value);
+    const monthlyOpex = Number(document.getElementById('f-opex').value);
+    const monthlyProduction = Number(document.getElementById('f-prod').value);
+    const taxRate = Number(document.getElementById('f-tax').value);
+    const discountRate = Number(document.getElementById('f-disc').value);
+    const periodMonths = Number(document.getElementById('f-period').value);
+
+    const res = computeFeasibility({
+      initialInvestment, monthlyRevenue, monthlyOpex, monthlyProduction, taxRate, discountRate, periodMonths
+    });
+
+    // Save to history & portfolio
+    state.analyses.push({
+      id: 'ANL-' + Math.floor(100 + Math.random() * 900),
+      businessName,
+      category: 'Evaluasi Keuangan',
+      type: 'Kelayakan Investasi',
+      date: new Date().toISOString().slice(0, 10),
+      capital: initialInvestment,
+      revenue: res.totalRevenue,
+      netProfit: res.totalNetProfit,
+      roi: res.roi,
+      npv: res.npv,
+      irr: res.irrAnnual,
+      payback: res.paybackMonths,
+      riskScore: res.verdict === 'Sangat Layak' ? 30 : res.verdict === 'Layak' ? 45 : 68,
+      status: res.verdict,
+      details: res
+    });
+    saveState();
+
+    const badgeMap = {
+      emerald: 'bg-[#16A879]/20 text-[#16A879] border-[#16A879]/40',
+      blue: 'bg-[#397BFA]/20 text-[#397BFA] border-[#397BFA]/40',
+      amber: 'bg-amber-500/20 text-amber-400 border-amber-500/40',
+      rose: 'bg-rose-500/20 text-rose-400 border-rose-500/40'
+    };
+
+    const out = document.getElementById('feas-result');
+    out.classList.remove('hidden');
+    out.innerHTML = `
+      <div class="bg-white dark:bg-[#172747] p-6 rounded-2xl border border-slate-200 dark:border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs text-[#8994A8]">Keputusan Kelayakan untuk <strong>${businessName}</strong></p>
+          <h3 class="text-2xl font-extrabold mt-1">Status: ${res.verdict}</h3>
+        </div>
+        <span class="px-4 py-2 rounded-xl border text-sm font-extrabold ${badgeMap[res.verdictColor]}">${res.verdict.toUpperCase()}</span>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-[#172747] p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+          <p class="text-xs text-[#8994A8]">Return on Investment (ROI)</p>
+          <p class="text-xl font-extrabold text-[#16A879] mt-1">${res.roi.toFixed(2)}%</p>
+        </div>
+        <div class="bg-white dark:bg-[#172747] p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+          <p class="text-xs text-[#8994A8]">Net Present Value (NPV)</p>
+          <p class="text-xl font-extrabold ${res.npv >= 0 ? 'text-[#16A879]' : 'text-rose-400'} mt-1">${formatMoney(res.npv)}</p>
+        </div>
+        <div class="bg-white dark:bg-[#172747] p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+          <p class="text-xs text-[#8994A8]">Internal Rate of Return (IRR)</p>
+          <p class="text-xl font-extrabold text-[#397BFA] mt-1">${res.irrAnnual > -99 ? res.irrAnnual.toFixed(2) + '% / thn' : 'Negatif'}</p>
+        </div>
+        <div class="bg-white dark:bg-[#172747] p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+          <p class="text-xs text-[#8994A8]">Payback Period</p>
+          <p class="text-xl font-extrabold mt-1">${isFinite(res.paybackMonths) ? res.paybackMonths.toFixed(1) + ' Bulan' : 'Tidak Balik Modal'}</p>
+        </div>
+        <div class="bg-white dark:bg-[#172747] p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+          <p class="text-xs text-[#8994A8]">Break-Even Point (BEP / Bln)</p>
+          <p class="text-lg font-extrabold mt-1">${formatMoney(res.bepMonthlyRevenue)}</p>
+        </div>
+        <div class="bg-white dark:bg-[#172747] p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+          <p class="text-xs text-[#8994A8]">Arus Kas Bersih / Bulan</p>
+          <p class="text-lg font-extrabold text-[#16A879] mt-1">${formatMoney(res.netMonthlyCashFlow)}</p>
+        </div>
+        <div class="bg-white dark:bg-[#172747] p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+          <p class="text-xs text-[#8994A8]">Total Laba Bersih (${periodMonths} Bln)</p>
+          <p class="text-lg font-extrabold mt-1">${formatMoney(res.totalNetProfit)}</p>
+        </div>
+        <div class="bg-white dark:bg-[#172747] p-5 rounded-2xl border border-slate-200 dark:border-white/10">
+          <p class="text-xs text-[#8994A8]">Net Profit Margin</p>
+          <p class="text-lg font-extrabold mt-1">${res.profitMargin.toFixed(2)}%</p>
+        </div>
+      </div>
+    `;
+    showToast('Perhitungan kelayakan disimpan ke riwayat!');
+  });
+}
+
+// 4. PROFIT PREDICTION
+function renderPrediction(el) {
+  el.innerHTML = `
+    <div class="bg-white dark:bg-[#172747] p-6 rounded-2xl border border-slate-200 dark:border-white/10">
+      <h2 class="text-xl font-extrabold mb-1">Prediksi Laba & Pertumbuhan Keuangan AI</h2>
+      <p class="text-xs text-[#8994A8] mb-6">Simulasi 3 skenario (Optimis, Moderat, Pesimis) menggunakan model pertumbuhan majemuk.</p>
+
+      <form id="pred-form" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Nama Bisnis</label>
+          <input id="p-name" type="text" required value="Ekspansi Ritel Digital" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Modal Awal (IDR)</label>
+          <input id="p-cap" type="number" required value="100000000" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Pendapatan Bulanan Saat Ini</label>
+          <input id="p-rev" type="number" required value="35000000" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Total Biaya Bulanan (Opex + HPP)</label>
+          <input id="p-exp" type="number" required value="24000000" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Pertumbuhan Pendapatan / Bln (%)</label>
+          <input id="p-grev" type="number" required value="4" step="0.5" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Pertumbuhan Biaya / Bln (%)</label>
+          <input id="p-gexp" type="number" required value="2" step="0.5" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Periode Prediksi</label>
+          <select id="p-period" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm">
+            <option value="12">12 Bulan (1 Tahun)</option>
+            <option value="36" selected>36 Bulan (3 Tahun)</option>
+            <option value="60">60 Bulan (5 Tahun)</option>
+          </select>
+        </div>
+        <div class="flex items-end">
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#16A879] to-[#397BFA] text-white font-bold text-sm">
+            Jalankan Proyeksi
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div id="pred-result" class="hidden space-y-6"></div>
+  `;
+
+  document.getElementById('pred-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    destroyCharts();
+    const rev0 = Number(document.getElementById('p-rev').value);
+    const exp0 = Number(document.getElementById('p-exp').value);
+    const gRev = Number(document.getElementById('p-grev').value) / 100;
+    const gExp = Number(document.getElementById('p-gexp').value) / 100;
+    const months = Number(document.getElementById('p-period').value);
+
+    const labels = [];
+    const modProfit = [];
+    const optProfit = [];
+    const pesProfit = [];
+
+    let sumMod = 0, sumOpt = 0, sumPes = 0;
+
+    for (let m = 1; m <= months; m++) {
+      labels.push(`Bln ${m}`);
+      const rMod = rev0 * Math.pow(1 + gRev, m - 1);
+      const eMod = exp0 * Math.pow(1 + gExp, m - 1);
+      const pMod = rMod - eMod;
+
+      const rOpt = rev0 * Math.pow(1 + gRev * 1.35, m - 1);
+      const eOpt = exp0 * Math.pow(1 + gExp * 0.9, m - 1);
+      const pOpt = rOpt - eOpt;
+
+      const rPes = rev0 * Math.pow(1 + gRev * 0.55, m - 1);
+      const ePes = exp0 * Math.pow(1 + gExp * 1.2, m - 1);
+      const pPes = rPes - ePes;
+
+      sumMod += pMod; sumOpt += pOpt; sumPes += pPes;
+      modProfit.push(Math.round(pMod));
+      optProfit.push(Math.round(pOpt));
+      pesProfit.push(Math.round(pPes));
+    }
+
+    const out = document.getElementById('pred-result');
+    out.classList.remove('hidden');
+    out.innerHTML = `
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-[#172747] p-5 rounded-2xl border border-[#16A879]/40">
+          <span class="text-xs font-bold text-[#16A879]">Skenario Optimis (+35% akselerasi)</span>
+          <p class="text-xl font-extrabold mt-2">${formatMoney(sumOpt)}</p>
+          <p class="text-xs text-[#8994A8]">Akumulasi Laba ${months} Bulan</p>
+        </div>
+        <div class="bg-white dark:bg-[#172747] p-5 rounded-2xl border border-[#397BFA]/40">
+          <span class="text-xs font-bold text-[#397BFA]">Skenario Moderat (Dasar Asumsi)</span>
+          <p class="text-xl font-extrabold mt-2">${formatMoney(sumMod)}</p>
+          <p class="text-xs text-[#8994A8]">Akumulasi Laba ${months} Bulan</p>
+        </div>
+        <div class="bg-white dark:bg-[#172747] p-5 rounded-2xl border border-amber-500/40">
+          <span class="text-xs font-bold text-amber-400">Skenario Pesimis (Konservatif)</span>
+          <p class="text-xl font-extrabold mt-2">${formatMoney(sumPes)}</p>
+          <p class="text-xs text-[#8994A8]">Akumulasi Laba ${months} Bulan</p>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-[#172747] p-6 rounded-2xl border border-slate-200 dark:border-white/10">
+        <h3 class="font-bold text-sm mb-4">Grafik Proyeksi Laba Bersih Bulanan (3 Skenario)</h3>
+        <canvas id="chart-pred" height="130"></canvas>
+        <p class="text-[11px] text-[#8994A8] mt-3">*Simulasi matematis berdasarkan asumsi tingkat pertumbuhan bulanan; bukan jaminan hasil aktual.</p>
+      </div>
+    `;
+
+    const textColor = state.theme === 'dark' ? '#cbd5e1' : '#334155';
+    const c = new Chart(document.getElementById('chart-pred'), {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          { label: 'Optimis', data: optProfit, borderColor: '#16A879', tension: 0.3 },
+          { label: 'Moderat', data: modProfit, borderColor: '#397BFA', tension: 0.3 },
+          { label: 'Pesimis', data: pesProfit, borderColor: '#f59e0b', tension: 0.3 }
+        ]
+      },
+      options: { plugins: { legend: { labels: { color: textColor } } }, scales: { x: { ticks: { color: textColor } }, y: { ticks: { color: textColor } } } }
+    });
+    activeCharts.push(c);
+    showToast('Proyeksi keuntungan berhasil dibuat!');
+  });
+}
+
+// 5. RISK ANALYZER
+function renderRisk(el) {
+  el.innerHTML = `
+    <div class="bg-white dark:bg-[#172747] p-6 rounded-2xl border border-slate-200 dark:border-white/10">
+      <h2 class="text-xl font-extrabold mb-1">Analisis Risiko Investasi AI</h2>
+      <p class="text-xs text-[#8994A8] mb-6">Evaluasi 6 dimensi risiko bisnis dan strategi mitigasi terukur.</p>
+
+      <form id="risk-form" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Kategori Bisnis</label>
+          <input id="r-cat" type="text" required value="Makanan & Minuman" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Modal Awal (IDR)</label>
+          <input id="r-cap" type="number" required value="150000000" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Estimasi Pendapatan / Bln</label>
+          <input id="r-rev" type="number" required value="45000000" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Biaya Operasional / Bln</label>
+          <input id="r-exp" type="number" required value="32000000" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Tingkat Persaingan</label>
+          <select id="r-comp" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm">
+            <option value="35">Rendah (Niche Market)</option>
+            <option value="60" selected>Menengah (Kompetitif Sehat)</option>
+            <option value="85">Tinggi (Pasar Padat)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Kondisi Pasar Saat Ini</label>
+          <select id="r-mkt" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm">
+            <option value="30">Bertumbuh Pesat</option>
+            <option value="50" selected>Stabil</option>
+            <option value="78">Fluktuatif / Daya Beli Melemah</option>
+          </select>
+        </div>
+        <div class="md:col-span-3 flex justify-end">
+          <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#16A879] to-[#397BFA] text-white font-bold text-sm">
+            Evaluasi Profil Risiko
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div id="risk-result" class="hidden space-y-6"></div>
+  `;
+
+  document.getElementById('risk-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    destroyCharts();
+    const rev = Number(document.getElementById('r-rev').value);
+    const exp = Number(document.getElementById('r-exp').value);
+    const compScore = Number(document.getElementById('r-comp').value);
+    const mktScore = Number(document.getElementById('r-mkt').value);
+
+    const opRatio = rev > 0 ? (exp / rev) * 100 : 90;
+    const finRisk = Math.min(95, Math.max(20, Math.round(opRatio * 0.9)));
+    const opRisk = Math.min(90, Math.round(finRisk * 0.85));
+    const demandRisk = Math.round((mktScore + compScore) / 2);
+    const devRisk = Math.round((finRisk + mktScore) / 2);
+
+    const dims = [
+      { name: 'Risiko Pasar', score: mktScore, mitigation: 'Diversifikasi kanal penjualan online & offline untuk menjaga stabilitas permintaan.' },
+      { name: 'Risiko Keuangan', score: finRisk, mitigation: 'Pertahankan dana cadangan kas minimal 3 bulan biaya operasional tetap.' },
+      { name: 'Risiko Operasional', score: opRisk, mitigation: 'Standarisasi SOP & kontrak pemasok utama untuk mencegah lonjakan HPP.' },
+      { name: 'Risiko Kompetisi', score: compScore, mitigation: 'Perkuat diferensiasi produk, kualitas layanan, dan program loyalitas pelanggan.' },
+      { name: 'Risiko Permintaan Konsumen', score: demandRisk, mitigation: 'Lakukan uji produk bertahap dan kumpulkan umpan balik pelanggan setiap bulan.' },
+      { name: 'Risiko Pengembangan Bisnis', score: devRisk, mitigation: 'Ekspansi cabang hanya setelah cabang pertama mencapai BEP dan margin positif stabil.' }
+    ];
+
+    const overall = Math.round(dims.reduce((s, d) => s + d.score, 0) / dims.length);
+    const level = overall < 40 ? 'Risiko Rendah' : overall < 65 ? 'Risiko Moderat' : overall < 80 ? 'Risiko Tinggi' : 'Risiko Kritis';
+
+    const out = document.getElementById('risk-result');
+    out.classList.remove('hidden');
+    out.innerHTML = `
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-[#172747] p-6 rounded-2xl border border-slate-200 dark:border-white/10 flex flex-col items-center justify-center">
+          <p class="text-xs text-[#8994A8]">Skor Risiko Keseluruhan</p>
+          <p class="text-4xl font-extrabold my-2 ${overall < 50 ? 'text-[#16A879]' : 'text-amber-400'}">${overall}/100</p>
+          <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-bold">${level}</span>
+          <canvas id="chart-risk-radar" class="mt-4" height="200"></canvas>
+        </div>
+        <div class="lg:col-span-2 bg-white dark:bg-[#172747] p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-3">
+          <h3 class="font-bold text-sm">Matriks Faktor Risiko & Strategi Mitigasi</h3>
+          ${dims.map(d => `
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#101B35] space-y-1">
+              <div class="flex justify-between text-xs font-bold">
+                <span>${d.name}</span>
+                <span class="${d.score < 45 ? 'text-[#16A879]' : d.score < 70 ? 'text-amber-400' : 'text-rose-400'}">${d.score}/100</span>
+              </div>
+              <p class="text-xs text-[#8994A8]">Mitigasi: ${d.mitigation}</p>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+
+    const textColor = state.theme === 'dark' ? '#cbd5e1' : '#334155';
+    const c = new Chart(document.getElementById('chart-risk-radar'), {
+      type: 'radar',
+      data: {
+        labels: dims.map(d => d.name.replace('Risiko ', '')),
+        datasets: [{
+          label: 'Tingkat Risiko',
+          data: dims.map(d => d.score),
+          backgroundColor: 'rgba(245, 158, 11, 0.25)',
+          borderColor: '#f59e0b'
+        }]
+      },
+      options: { plugins: { legend: { display: false } }, scales: { r: { suggestedMin: 0, suggestedMax: 100, pointLabels: { color: textColor } } } }
+    });
+    activeCharts.push(c);
+    showToast('Analisis risiko selesai!');
+  });
+}
+
+// 6. INVESTMENT COMPARISON
+function renderComparison(el) {
+  const list = state.analyses;
+  if (list.length < 2) {
+    el.innerHTML = `
+      <div class="bg-white dark:bg-[#172747] p-8 rounded-2xl border border-slate-200 dark:border-white/10 text-center space-y-4">
+        <h3 class="text-lg font-bold">Minimal 2 Analisis Diperlukan untuk Perbandingan</h3>
+        <p class="text-xs text-[#8994A8]">Tambahkan minimal dua bisnis di menu Analisis Kelayakan untuk membandingkan ROI, NPV, IRR, Payback Period, dan Risiko secara berdampingan.</p>
+        <button onclick="navigate('feasibility')" class="px-5 py-2.5 rounded-xl bg-[#397BFA] text-white text-xs font-bold">Tambah Analisis Bisnis</button>
+      </div>
+    `;
+    return;
+  }
+
+  const bestProfit = [...list].sort((a,b) => b.netProfit - a.netProfit)[0];
+  const lowestRisk = [...list].sort((a,b) => a.riskScore - b.riskScore)[0];
+  const fastestPayback = [...list].sort((a,b) => a.payback - b.payback)[0];
+
+  el.innerHTML = `
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white dark:bg-[#172747] p-5 rounded-2xl border border-[#16A879]/40">
+        <p class="text-xs text-[#16A879] font-bold">Potensi Laba Tertinggi</p>
+        <p class="font-extrabold text-base mt-1">${bestProfit.businessName}</p>
+        <p class="text-xs text-[#8994A8]">Laba Bersih: ${formatMoney(bestProfit.netProfit)}</p>
+      </div>
+      <div class="bg-white dark:bg-[#172747] p-5 rounded-2xl border border-[#397BFA]/40">
+        <p class="text-xs text-[#397BFA] font-bold">Risiko Paling Rendah</p>
+        <p class="font-extrabold text-base mt-1">${lowestRisk.businessName}</p>
+        <p class="text-xs text-[#8994A8]">Skor Risiko: ${lowestRisk.riskScore}/100</p>
+      </div>
+      <div class="bg-white dark:bg-[#172747] p-5 rounded-2xl border border-amber-500/40">
+        <p class="text-xs text-amber-400 font-bold">Balik Modal Tercepat</p>
+        <p class="font-extrabold text-base mt-1">${fastestPayback.businessName}</p>
+        <p class="text-xs text-[#8994A8]">Payback: ${isFinite(fastestPayback.payback) ? fastestPayback.payback.toFixed(1) + ' Bln' : '-'}</p>
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-[#172747] p-6 rounded-2xl border border-slate-200 dark:border-white/10 overflow-x-auto">
+      <h3 class="font-bold text-base mb-4">Tabel Perbandingan Alternatif Investasi</h3>
+      <table class="w-full text-left text-xs">
+        <thead class="border-b border-slate-200 dark:border-white/10 text-[#8994A8]">
+          <tr>
+            <th class="py-3 pr-4">Nama Bisnis</th>
+            <th class="py-3 px-4">Modal Awal</th>
+            <th class="py-3 px-4">Est. Laba Bersih</th>
+            <th class="py-3 px-4">ROI</th>
+            <th class="py-3 px-4">NPV</th>
+            <th class="py-3 px-4">IRR</th>
+            <th class="py-3 px-4">Payback</th>
+            <th class="py-3 pl-4">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 dark:divide-white/10">
+          ${list.map(b => `
+            <tr>
+              <td class="py-3 pr-4 font-bold">${b.businessName}</td>
+              <td class="py-3 px-4">${formatMoney(b.capital)}</td>
+              <td class="py-3 px-4 text-[#16A879] font-bold">${formatMoney(b.netProfit)}</td>
+              <td class="py-3 px-4 font-bold">${b.roi.toFixed(1)}%</td>
+              <td class="py-3 px-4">${formatMoney(b.npv)}</td>
+              <td class="py-3 px-4">${b.irr > -99 ? b.irr.toFixed(1) + '%' : '-'}</td>
+              <td class="py-3 px-4">${isFinite(b.payback) ? b.payback.toFixed(1) + ' bln' : '-'}</td>
+              <td class="py-3 pl-4"><span class="px-2 py-1 rounded bg-[#397BFA]/15 text-[#397BFA] font-semibold">${b.status}</span></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+// 7. INVI AI ASSISTANT
+function renderChatbot(el) {
+  const suggestions = [
+    'Bisnis apa yang cocok dengan modal Rp50 juta?',
+    'Bagaimana cara menghitung ROI dan NPV?',
+    'Evaluasi portofolio analisis saya saat ini',
+    'Apa risiko utama membuka bisnis F&B?'
+  ];
+
+  el.innerHTML = `
+    <div class="bg-white dark:bg-[#172747] rounded-2xl border border-slate-200 dark:border-white/10 flex flex-col h-[72vh]">
+      <div class="p-4 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-[#16A879]/20 text-[#16A879] flex items-center justify-center">
+            <i data-lucide="bot" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm">INVI AI — Asisten Investasi Pribadi</h3>
+            <p class="text-[11px] text-[#8994A8]">Mode Simulasi Cerdas • Terhubung dengan data portofolio Anda</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="chat-box" class="flex-1 p-5 overflow-y-auto space-y-4">
+        ${state.chatHistory.map(m => `
+          <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
+            <div class="max-w-xl px-4 py-3 rounded-2xl text-xs leading-relaxed ${
+              m.role === 'user'
+                ? 'bg-[#397BFA] text-white'
+                : 'bg-slate-100 dark:bg-[#101B35] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10'
+            }">
+              ${m.text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="p-3 border-t border-slate-200 dark:border-white/10 space-y-2">
+        <div class="flex flex-wrap gap-2">
+          ${suggestions.map(s => `
+            <button onclick="sendChat('${s}')" class="text-[11px] px-3 py-1.5 rounded-full bg-slate-100 dark:bg-[#101B35] hover:border-[#397BFA] border border-transparent transition">
+              ${s}
+            </button>
+          `).join('')}
+        </div>
+        <form id="chat-form" class="flex gap-2">
+          <input id="chat-input" type="text" required placeholder="Tulis pertanyaan investasi Anda..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm focus:outline-none" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#16A879] text-white font-bold text-sm">Kirim</button>
+        </form>
+      </div>
+    </div>
+  `;
+
+  const box = document.getElementById('chat-box');
+  box.scrollTop = box.scrollHeight;
+
+  document.getElementById('chat-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = document.getElementById('chat-input');
+    const q = inp.value.trim();
+    if (!q) return;
+    inp.value = '';
+    sendChat(q);
+  });
+}
+
+function sendChat(question) {
+  state.chatHistory.push({ role: 'user', text: question });
+  const q = question.toLowerCase();
+  let reply = '';
+
+  if (q.includes('50 juta') || q.includes('modal')) {
+    reply = `[Simulasi Penasihat INVI AI]\nDengan modal sekitar **Rp50.000.000**, opsi bisnis dengan perputaran kas cepat meliputi:\n1. **Minuman Grab-and-Go / Booth Kopi**: Alokasi peralatan Rp22 jt, bahan baku awal Rp10 jt, sewa & pemasaran Rp18 jt.\n2. **Cloud Kitchen / Katering Sehat**: Minim biaya sewa ruko dengan fokus pada pemasaran aplikasi pesan-antar.\n3. **Reseller / Micro-Brand Fashion Lokal**: Fokus pada perputaran stok cepat dan konten digital.`;
+  } else if (q.includes('roi') || q.includes('npv') || q.includes('rumus')) {
+    reply = `[Simulasi Penasihat INVI AI]\n• **ROI (Return on Investment)** = (Total Laba Bersih ÷ Investasi Awal) × 100%.\n• **NPV (Net Present Value)** = Selisih antara nilai sekarang (Present Value) seluruh arus kas masa depan terhadap modal awal. Jika NPV > 0, investasi menambah nilai finansial.\n• **IRR** adalah tingkat pengembalian tahunan aktual yang membuat NPV tepat bernilai nol.`;
+  } else if (q.includes('portofolio') || q.includes('evaluasi') || q.includes('bisnis saya')) {
+    if (state.analyses.length === 0) {
+      reply = `[Simulasi Penasihat INVI AI]\nAnda belum memiliki data analisis tersimpan. Silakan buka menu **Analisis Kelayakan** untuk memasukkan angka proyeksi bisnis Anda agar saya dapat mengevaluasinya.`;
+    } else {
+      const top = [...state.analyses].sort((a,b) => b.roi - a.roi)[0];
+      reply = `[Simulasi Penasihat INVI AI]\nAnda memiliki **${state.analyses.length} analisis tersimpan**. Kinerja tertinggi saat ini adalah **${top.businessName}** dengan **ROI ${top.roi.toFixed(1)}%**, **NPV ${formatMoney(top.npv)}**, dan status **${top.status}**.`;
+    }
+  } else if (q.includes('risiko') || q.includes('f&b')) {
+    reply = `[Simulasi Penasihat INVI AI]\nRisiko utama pada bisnis F&B mencakup **fluktuasi harga bahan baku (HPP)**, **tingkat persaingan lokasi**, dan **pemborosan stok (waste)**. Mitigasi terbaik adalah menjaga HPP di bawah 38% dan mengunci kontrak harga dengan pemasok utama.`;
+  } else {
+    reply = `[Simulasi Penasihat INVI AI]\nUntuk mengambil keputusan investasi yang terukur, pastikan bisnis memenuhi tiga indikator utama: **NPV positif**, **IRR lebih tinggi dari bunga acuan/discount rate**, serta **Payback Period** lebih pendek dari horizon investasi Anda. Gunakan menu **Analisis Kelayakan** untuk simulasi angka detail.`;
+  }
+
+  state.chatHistory.push({ role: 'ai', text: reply });
+  saveState();
+  renderCurrentView();
+}
+
+// 8. INVESTMENT REPORT
+function renderReport(el) {
+  const list = state.analyses;
+  const latest = list[list.length - 1];
+
+  if (!latest) {
+    el.innerHTML = `
+      <div class="bg-white dark:bg-[#172747] p-8 rounded-2xl border border-slate-200 dark:border-white/10 text-center space-y-4">
+        <h3 class="text-lg font-bold">Belum Ada Data untuk Laporan</h3>
+        <p class="text-xs text-[#8994A8]">Lakukan minimal satu Analisis Kelayakan terlebih dahulu agar laporan otomatis dapat dibuat dari data aktual Anda.</p>
+        <button onclick="navigate('feasibility')" class="px-5 py-2.5 rounded-xl bg-[#16A879] text-white text-xs font-bold">Buat Analisis Sekarang</button>
+      </div>
+    `;
+    return;
+  }
+
+  el.innerHTML = `
+    <div class="no-print flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-[#172747] p-4 rounded-2xl border border-slate-200 dark:border-white/10">
+      <div>
+        <h2 class="font-bold text-base">Generator Laporan Analisis Investasi</h2>
+        <p class="text-xs text-[#8994A8]">Siap dicetak atau disimpan sebagai PDF melalui dialog cetak browser.</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#16A879] to-[#397BFA] text-white text-xs font-bold flex items-center gap-2">
+          <i data-lucide="printer" class="w-4 h-4"></i> Cetak / Simpan PDF
+        </button>
+      </div>
+    </div>
+
+    <div class="bg-white text-slate-900 p-8 lg:p-12 rounded-2xl shadow-lg space-y-8 border border-slate-200">
+      <div class="flex justify-between items-start border-b-2 border-slate-200 pb-6">
+        <div>
+          <span class="text-xs font-extrabold tracking-widest uppercase text-[#16A879]">INVESTRA AI — LAPORAN RESMI</span>
+          <h1 class="text-2xl font-extrabold text-[#101B35] mt-1">Laporan Evaluasi Kelayakan Investasi Bisnis</h1>
+          <p class="text-xs text-slate-500 mt-1">Disusun untuk: <strong>${state.user.name}</strong> ${state.user.company ? '(' + state.user.company + ')' : ''}</p>
+        </div>
+        <div class="text-right text-xs text-slate-500">
+          <p>Tanggal: <strong>${latest.date}</strong></p>
+          <p>ID Analisis: <strong>${latest.id}</strong></p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="text-xs text-slate-500">Investasi Awal</p>
+          <p class="text-base font-extrabold text-[#101B35]">${formatMoney(latest.capital)}</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="text-xs text-slate-500">Estimasi Laba Bersih</p>
+          <p class="text-base font-extrabold text-[#16A879]">${formatMoney(latest.netProfit)}</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="text-xs text-slate-500">ROI / IRR</p>
+          <p class="text-base font-extrabold text-[#397BFA]">${latest.roi.toFixed(1)}% / ${latest.irr > -99 ? latest.irr.toFixed(1) + '%' : '-'}</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="text-xs text-slate-500">Keputusan Kelayakan</p>
+          <p class="text-base font-extrabold text-[#101B35]">${latest.status}</p>
+        </div>
+      </div>
+
+      <div class="space-y-2 text-sm text-slate-700 leading-relaxed">
+        <h3 class="font-bold text-base text-[#101B35]">Ringkasan Eksekutif & Rekomendasi Strategis</h3>
+        <p>
+          Berdasarkan pemodelan arus kas terdiskonto pada proyek <strong>${latest.businessName}</strong>, proyeksi ini menghasilkan Net Present Value (NPV) sebesar <strong>${formatMoney(latest.npv)}</strong> dengan periode pengembalian modal (Payback Period) selama <strong>${isFinite(latest.payback) ? latest.payback.toFixed(1) + ' bulan' : 'belum tercapai'}</strong>.
+        </p>
+        <p>
+          Status kelayakan investasi diklasifikasikan sebagai <strong>${latest.status}</strong>. Disarankan untuk menjaga efisiensi biaya operasional dan melakukan evaluasi arus kas aktual setiap kuartal.
+        </p>
+      </div>
+    </div>
+  `;
+}
+
+// 9. HISTORY
+function renderHistory(el) {
+  el.innerHTML = `
+    <div class="bg-white dark:bg-[#172747] p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold">Riwayat Analisis Investasi</h2>
+          <p class="text-xs text-[#8994A8]">Tersimpan otomatis di perangkat Anda.</p>
+        </div>
+        <input id="hist-search" type="text" placeholder="Cari nama bisnis..." oninput="filterHistory(this.value)"
+          class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-xs" />
+      </div>
+
+      <div id="hist-list" class="space-y-3"></div>
+    </div>
+  `;
+  filterHistory('');
+}
+
+function filterHistory(keyword) {
+  const box = document.getElementById('hist-list');
+  const filtered = state.analyses.filter(a => a.businessName.toLowerCase().includes(keyword.toLowerCase()));
+  if (filtered.length === 0) {
+    box.innerHTML = `<p class="text-xs text-[#8994A8] py-6 text-center">Tidak ada data riwayat ditemukan.</p>`;
+    return;
+  }
+  box.innerHTML = filtered.slice().reverse().map(item => `
+    <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#101B35] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <p class="font-bold text-sm">${item.businessName}</p>
+        <p class="text-xs text-[#8994A8]">${item.type} • ${item.date} • Modal: ${formatMoney(item.capital)}</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-xs font-bold text-[#16A879]">ROI ${item.roi.toFixed(1)}%</span>
+        <span class="px-2.5 py-1 rounded-lg bg-[#397BFA]/15 text-[#397BFA] text-xs font-semibold">${item.status}</span>
+        <button onclick="deleteAnalysis('${item.id}')" class="p-2 rounded-lg text-rose-400 hover:bg-rose-500/15" title="Hapus">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  `).join('');
+  lucide.createIcons();
+}
+
+function deleteAnalysis(id) {
+  state.analyses = state.analyses.filter(a => a.id !== id);
+  saveState();
+  filterHistory('');
+  showToast('Riwayat analisis dihapus.');
+}
+
+// 10. SETTINGS
+function renderSettings(el) {
+  el.innerHTML = `
+    <div class="max-w-2xl space-y-6">
+      <div class="bg-white dark:bg-[#172747] p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4">
+        <h3 class="font-bold text-base">Profil Pengguna</h3>
+        <form id="profile-form" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Nama Pengguna</label>
+            <input id="set-name" type="text" required value="${state.user.name}" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Nama Perusahaan / Bisnis</label>
+            <input id="set-company" type="text" value="${state.user.company || ''}" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] border border-slate-300 dark:border-white/10 text-sm" />
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#16A879] text-white text-xs font-bold">Simpan Perubahan Profil</button>
+        </form>
+      </div>
+
+      <div class="bg-white dark:bg-[#172747] p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4">
+        <h3 class="font-bold text-base">Preferensi Tampilan & Mata Uang</h3>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="toggleTheme()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] text-xs font-bold">
+            Tema Saat Ini: ${state.theme === 'dark' ? 'Mode Gelap (Dark)' : 'Mode Terang (Light)'}
+          </button>
+          <button onclick="toggleCurrency()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#101B35] text-xs font-bold">
+            Mata Uang: ${state.currency}
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-[#172747] p-6 rounded-2xl border border-slate-200 dark:border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-sm">Sesi Pengguna</h3>
+          <p class="text-xs text-[#8994A8]">Kembali ke halaman pembuka untuk mengganti identitas.</p>
+        </div>
+        <button onclick="logoutUser()" class="px-4 py-2.5 rounded-xl bg-rose-500/20 text-rose-400 text-xs font-bold">Ganti Pengguna</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('profile-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    state.user.name = document.getElementById('set-name').value.trim();
+    state.user.company = document.getElementById('set-company').value.trim();
+    saveState();
+    bootApp();
+    showToast('Profil berhasil diperbarui!');
+  });
+}
+
+// INIT
+applyTheme();
+lucide.createIcons();
+if (state.user) {
+  bootApp();
+}
+</script>
+</body>
+</html>
